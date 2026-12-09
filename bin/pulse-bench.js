@@ -10,7 +10,7 @@ import { loadWorklist, reviewWorklist } from '../review/worklist.js';
 
 const HELP = [
   'Pulse bench evidence',
-  '  pulse-bench capture <reference|mixed|interrupted> <archive-directory> <case-id>',
+  '  pulse-bench capture <reference|mixed|interrupted|swap|swap-unstable|swap-interrupted> <archive-directory> <case-id>',
   '  pulse-bench review <archive-directory> <case-id>',
   '  pulse-bench evidence <archive-directory> <case-id>',
   '  pulse-bench windows <archive-directory> <case-id> <probe|reference>',

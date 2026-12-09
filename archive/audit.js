@@ -71,10 +71,15 @@ function rollup(rows, other) {
       continue;
     }
     totals.verified++;
-    if (row.disposition === 'service-required') totals.service++;
-    else if (row.disposition === 'repeat-capture') totals.repeat++;
-    else if (row.disposition === 'reference-confirmed') totals.clear++;
-    else totals.flagged++;
+    if (row.disposition === 'service-required' || row.disposition === 'candidate-deviation') {
+      totals.service++;
+    } else if (row.disposition === 'repeat-capture' || row.disposition === 'insufficient-evidence') {
+      totals.repeat++;
+    } else if (row.disposition === 'reference-confirmed' || row.disposition === 'parts-agree') {
+      totals.clear++;
+    } else {
+      totals.flagged++;
+    }
   }
   return totals;
 }

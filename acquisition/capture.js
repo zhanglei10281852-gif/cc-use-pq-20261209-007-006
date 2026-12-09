@@ -7,7 +7,10 @@ import { buildPath } from '../instrument/build.js';
 import { snapshotImage } from '../images/catalog.js';
 import { MAX_STDERR, MAX_STDOUT } from './protocol.js';
 
-export const profiles = Object.freeze(['reference', 'mixed', 'interrupted']);
+export const profiles = Object.freeze([
+  'reference', 'mixed', 'interrupted',
+  'swap', 'swap-unstable', 'swap-interrupted',
+]);
 export const fixtureNames = Object.freeze(['pulse-bench', 'reference.so', 'offset.so']);
 
 function boundedBuffer(limit, onOverflow) {
